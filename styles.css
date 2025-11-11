@@ -1,0 +1,376 @@
+/* RESET SEDERHANA & MOBILE-FIRST BASE STYLES */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Warna Tema Gelap & Elegan */
+  --color-dark: #121212; /* Charcoal / Dark background */
+  --color-dark-secondary: #1e1e1e; /* Slightly lighter background for sections */
+  --color-light: #f5f5f5; /* Teks utama */
+  --color-accent: #ffae00; /* Amber/Emas untuk highlight/CTA */
+  --color-accent-hover: #ffc94d;
+  --color-text-secondary: #aaaaaa; /* Teks sekunder */
+
+  /* Font Pilihan */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Roboto", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth; /* Smooth scroll untuk navigasi anchor */
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-light);
+  background-color: var(--color-dark);
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  margin-bottom: 0.5em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2.5em;
+}
+h3 {
+  font-size: 1.8em;
+}
+
+/* --- HEADER / NAVIGASI --- */
+header {
+  background-color: var(--color-dark-secondary);
+  padding: 6px 0; /* dikurangi agar navbar lebih kompak */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0; /* override padding global .container agar header lebih ramping */
+}
+
+header h1 a {
+  font-family: var(--font-heading);
+  font-size: 1.2em; /* dikurangi sedikit agar logo/title tidak terlalu besar */
+  color: var(--color-light);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 12px; /* sedikit lebih rapat */
+}
+
+nav a {
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8em; /* kecilkan font link navbar */
+}
+
+/* --- VARIASI NAVBAR (opsional) ---
+   Cara pakai:
+   - Untuk versi kompak: tambahkan class "header-compact" ke elemen <header>
+       <header class="header-compact"> ... </header>
+   - Untuk versi sangat kompak: tambahkan class "header-super-compact"
+       <header class="header-super-compact"> ... </header>
+   Keduanya hanya override properti header agar mudah memilih tampilan tanpa menghapus style default.
+*/
+
+header.header-compact {
+  padding: 4px 0; /* lebih ringkas */
+}
+
+header.header-compact .container {
+  padding: 4px 0;
+}
+
+header.header-compact h1 a {
+  font-size: 1.05em;
+}
+
+header.header-compact nav ul {
+  gap: 10px;
+}
+
+header.header-compact nav a {
+  font-size: 0.75em;
+}
+
+/* Super-compact: sangat ramping (untuk kebutuhan mobile/compact) */
+header.header-super-compact {
+  padding: 2px 0;
+}
+
+header.header-super-compact .container {
+  padding: 2px 0;
+}
+
+header.header-super-compact h1 a {
+  font-size: 1.0em;
+}
+
+header.header-super-compact nav ul {
+  gap: 8px;
+}
+
+header.header-super-compact nav a {
+  font-size: 0.72em;
+}
+
+/* --- SECTION UMUM --- */
+.section {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.dark-bg {
+  background-color: var(--color-dark);
+}
+
+.light-bg {
+  background-color: var(--color-dark-secondary);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url("placeholder-kopi.jpg"); /* Anggap ada gambar kopi */
+  background-size: cover;
+  background-position: center;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content {
+  padding: 20px;
+  max-width: 800px;
+}
+
+.hero h2 {
+  font-size: 3em; /* Ukuran mobile */
+  color: var(--color-accent);
+  margin-bottom: 0.1em;
+}
+
+.hero .subheading {
+  font-size: 1.2em;
+  margin-bottom: 1.5em;
+  color: var(--color-text-secondary);
+}
+
+/* --- CTA BUTTONS --- */
+.cta-button {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background-color 0.3s, color 0.3s;
+  margin-top: 10px;
+}
+
+.cta-button.primary {
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+}
+
+.cta-button.primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.cta-button.whatsapp {
+  background-color: #25d366; /* WhatsApp Green */
+  color: var(--color-light);
+  font-size: 1.1em;
+  padding: 15px 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button.whatsapp:hover {
+  background-color: #128c7e;
+}
+
+/* --- PENJELASAN PRODUK (Grid) --- */
+.grid-3-cols {
+  display: flex;
+  flex-direction: column; /* Default: stack untuk mobile */
+  gap: 30px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.grid-3-cols article {
+  background-color: var(--color-dark-secondary);
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 3px solid var(--color-accent);
+}
+
+.grid-3-cols h4 {
+  color: var(--color-accent);
+  font-size: 1.2em;
+}
+
+/* --- CARA MEMBUAT / PENYAJIAN (List) --- */
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column; /* Default: stack untuk mobile */
+  gap: 20px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.steps li {
+  background-color: var(--color-dark);
+  padding: 20px;
+  border-radius: 8px;
+  position: relative;
+  padding-left: 60px; /* Ruang untuk nomor langkah */
+}
+
+.steps li::before {
+  content: counter(step-counter);
+  counter-increment: step-counter;
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+.steps {
+  counter-reset: step-counter; /* Menginisialisasi counter */
+}
+
+/* --- PEMESANAN (CTA) --- */
+.final-cta {
+  padding: 80px 0;
+  background-color: var(--color-dark-secondary);
+}
+
+.final-cta h3 {
+  color: var(--color-accent);
+}
+
+.final-cta p {
+  margin-bottom: 20px;
+}
+
+.whatsapp-info {
+  margin-top: 25px;
+  font-size: 0.9em;
+  color: var(--color-text-secondary);
+}
+
+/* --- FOOTER --- */
+footer {
+  background-color: var(--color-dark);
+  padding: 20px 0;
+  border-top: 1px solid var(--color-dark-secondary);
+  text-align: center;
+}
+
+footer p {
+  color: var(--color-text-secondary);
+  font-size: 0.8em;
+}
+
+/* --- RESPONSIVE / MEDIA QUERIES (Untuk Tablet dan Desktop) --- */
+@media (min-width: 768px) {
+  /* Header/Navigasi */
+  header h1 a {
+    font-size: 1.4em; /* lebih kecil agar header tetap kompak di desktop */
+  }
+  nav ul {
+    gap: 18px; /* rapatkan sedikit pada layar yang lebih besar */
+  }
+
+  /* Hero */
+  .hero h2 {
+    font-size: 4em;
+  }
+  .hero .subheading {
+    font-size: 1.4em;
+  }
+
+  /* Grid Produk */
+  .grid-3-cols {
+    flex-direction: row;
+    gap: 50px;
+  }
+
+  /* Steps Penyajian */
+  .steps {
+    flex-direction: row;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .steps li {
+    flex: 1;
+    padding: 20px;
+    padding-top: 60px; /* Sesuaikan padding atas */
+    padding-left: 20px; /* Hapus padding kiri berlebih */
+  }
+
+  .steps li::before {
+    top: 10px; /* Pindahkan nomor langkah ke atas tengah */
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.gmbr {
+  height: 400px;
+  width: 400px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  object-fit: cover;
+}
